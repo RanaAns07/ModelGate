@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Eye,
+  EyeOff,
   LayoutDashboard,
   FolderKanban,
   ShieldCheck,
@@ -27,6 +29,7 @@ const NAV_ITEMS = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const activeRole = useGovernanceStore((s) => s.activeRole);
+  const showReviewNotes = useGovernanceStore((s) => s.showReviewNotes);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -94,6 +97,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 ))}
               </Select>
             </div>
+
+            <Button
+              type="button"
+              variant={showReviewNotes ? "outline" : "secondary"}
+              size="sm"
+              title="Toggle review notes for screenshots"
+              onClick={() =>
+                governanceService.setShowReviewNotes(!showReviewNotes)
+              }
+              className="h-8 text-xs"
+            >
+              {showReviewNotes ? (
+                <EyeOff className="h-3.5 w-3.5" />
+              ) : (
+                <Eye className="h-3.5 w-3.5" />
+              )}
+              <span className="hidden md:inline">
+                {showReviewNotes ? "Hide Notes" : "Show Notes"}
+              </span>
+            </Button>
 
             <Button
               type="button"

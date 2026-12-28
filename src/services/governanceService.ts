@@ -47,6 +47,10 @@ export const governanceService = {
     useGovernanceStore.getState().setActiveRole(role);
   },
 
+  setShowReviewNotes(show: boolean): void {
+    useGovernanceStore.getState().setShowReviewNotes(show);
+  },
+
   getRoleAccounts(): RoleAccount[] {
     return useGovernanceStore.getState().roleAccounts;
   },

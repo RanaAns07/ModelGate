@@ -638,20 +638,577 @@ const SEED_FEASIBILITIES: Record<string, FeasibilityArtifact> = {
   "PRJ-001": {
     id: "FA-001",
     projectId: "PRJ-001",
-    version: 1,
-    status: "Draft",
+    version: 2,
+    status: "Approved",
     createdBy: "Sara Qureshi (Data Scientist)",
     createdAt: "2026-12-02T10:00:00.000Z",
-    editedBy: "Sara Qureshi (Data Scientist)",
-    editedAt: "2026-12-02T10:00:00.000Z",
+    editedBy: "Bilal Mahmood (Project Manager)",
+    editedAt: "2026-12-03T15:30:00.000Z",
+    approvedBy: "Omar Farooq (Quality Compliance Officer)",
+    approvedAt: "2026-12-04T09:15:00.000Z",
     upstreamLinks: [{ artifactType: "ML Project", artifactId: "PRJ-001" }],
-    history: [],
+    history: [
+      {
+        version: 1,
+        status: "Approved",
+        savedBy: "Sara Qureshi (Data Scientist)",
+        savedAt: "2026-12-02T10:00:00.000Z",
+        approvedBy: "Bilal Mahmood (Project Manager)",
+        approvedAt: "2026-12-02T16:00:00.000Z",
+        data: {
+          ...DEFAULT_FEASIBILITY_DATA,
+          timeline: { requiredHrs: 60, availableHrs: 40 },
+        },
+      },
+    ],
     data: DEFAULT_FEASIBILITY_DATA,
+  },
+};
+
+const SEED_BUSINESS_STORIES: Record<string, BusinessStoryArtifact[]> = {
+  "PRJ-001": [
+    {
+      id: "BR-001",
+      projectId: "PRJ-001",
+      version: 1,
+      status: "Approved",
+      createdBy: "Hina Siddiqui (Business Analyst)",
+      createdAt: "2026-12-05T09:30:00.000Z",
+      editedBy: "Hina Siddiqui (Business Analyst)",
+      editedAt: "2026-12-05T14:00:00.000Z",
+      approvedBy: "Bilal Mahmood (Project Manager)",
+      approvedAt: "2026-12-06T10:00:00.000Z",
+      upstreamLinks: [
+        { artifactType: "ML Project", artifactId: "PRJ-001" },
+        {
+          artifactType: "Feasibility Assessment",
+          artifactId: "FA-001",
+          version: 2,
+        },
+      ],
+      history: [],
+      data: {
+        projectNonFunctional: [
+          "Security (data encryption)",
+          "Data Governance",
+          "Compliance (governance linked)",
+          "Availability",
+        ],
+        projectNonFunctionalOther: "",
+        functionalRequirements: [
+          {
+            id: "BFR1",
+            description:
+              "Score retail loan applications for 12-month default probability prior to underwriting approval.",
+          },
+          {
+            id: "BFR2",
+            description:
+              "Provide top-5 risk factors for any application flagged above the 0.35 risk threshold.",
+          },
+          {
+            id: "BFR3",
+            description:
+              "Route high-risk adverse decisions to a human credit officer for final sign-off.",
+          },
+        ],
+        businessNonFunctional: [
+          { name: "Latency", enabled: true, target: "≤ 200 ms", otherLabel: "" },
+          {
+            name: "Accuracy/Performance",
+            enabled: true,
+            target: "≥ 90%",
+            otherLabel: "",
+          },
+          { name: "Fairness", enabled: true, target: "≥ 0.80 ratio", otherLabel: "" },
+          {
+            name: "Explainability",
+            enabled: true,
+            target: "Available",
+            otherLabel: "",
+          },
+          {
+            name: "Drift sensitivity",
+            enabled: true,
+            target: "≤ 5% drop",
+            otherLabel: "",
+          },
+          {
+            name: "Hallucination/Factuality (foundation models only)",
+            enabled: false,
+            target: "",
+            otherLabel: "",
+          },
+          { name: "Other", enabled: false, target: "", otherLabel: "" },
+        ],
+        ethicalConstraints: [
+          "No use of protected attributes (race, religion…)",
+          "Must allow human override on adverse decisions",
+          "Data use limited to this BR's stated purpose",
+          "Requires explicit user consent for data use",
+        ],
+        ethicalConstraintsOther: "",
+      },
+    },
+  ],
+};
+
+const SEED_GOVERNANCE_SETUPS: Record<string, GovernanceSetupArtifact> = {
+  "PRJ-001": {
+    id: "GOV-001",
+    projectId: "PRJ-001",
+    version: 1,
+    status: "Approved",
+    createdBy: "Omar Farooq (Quality Compliance Officer)",
+    createdAt: "2026-12-05T11:00:00.000Z",
+    editedBy: "Omar Farooq (Quality Compliance Officer)",
+    editedAt: "2026-12-06T09:00:00.000Z",
+    approvedBy: "Omar Farooq (Quality Compliance Officer)",
+    approvedAt: "2026-12-06T11:30:00.000Z",
+    upstreamLinks: [
+      { artifactType: "ML Project", artifactId: "PRJ-001" },
+      {
+        artifactType: "Feasibility Assessment",
+        artifactId: "FA-001",
+        version: 2,
+      },
+    ],
+    history: [],
+    data: {
+      selectedCategories: [
+        "data_ethics",
+        "transparency",
+        "human_oversight",
+        "accountability",
+        "responsible_ai_policy",
+        "regulatory_compliance",
+        "third_party_sharing",
+      ],
+      dataEthics: {
+        consentBasis: "Explicit consent obtained",
+        sourcedLegallyEthically: "Yes, verified",
+        vulnerablePopulation: "No",
+      },
+      transparency: {
+        disclosureMethod: "In-app notice to end user",
+        userAwarenessLevel: "Must know AI and how it works",
+        explanation: "Yes, on request",
+      },
+      humanOversight: {
+        level: "Human in the loop for high-impact decisions",
+        override: "Human can override",
+        escalation: "All high-impact decisions",
+      },
+      accountability: {
+        signOff: "Dual approval (PM + QA)",
+        ownershipRecord: "Yes, named owner per deployment",
+      },
+      responsibleAiPolicy: {
+        policyReference: "Organization-wide Responsible AI charter",
+        prohibitedUseCheck: "No prohibited use confirmed",
+        reviewCadence: "Quarterly",
+      },
+      regulatoryCompliance: {
+        frameworks: ["EU AI Act", "GDPR", "ISO/IEC 42001", "SOC 2"],
+        otherLaw: "",
+      },
+      thirdPartySharing: {
+        sharingBasis: "Yes, with data processing agreement",
+        thirdPartyType: "Cloud/infra vendor",
+        crossBorderTransfer: "Yes, within same regulatory region",
+      },
+    },
+  },
+};
+
+const SEED_PROBLEM_ANALYSES: Record<string, ProblemAnalysisArtifact> = {
+  "PRJ-001": {
+    id: "PA-001",
+    projectId: "PRJ-001",
+    version: 1,
+    status: "Approved",
+    createdBy: "Sara Qureshi (Data Scientist)",
+    createdAt: "2026-12-07T09:00:00.000Z",
+    editedBy: "Sara Qureshi (Data Scientist)",
+    editedAt: "2026-12-07T14:20:00.000Z",
+    approvedBy: "Amina Tariq (Admin)",
+    approvedAt: "2026-12-08T10:00:00.000Z",
+    upstreamLinks: [
+      { artifactType: "Business Story Case", artifactId: "BR-001", version: 1 },
+      { artifactType: "Governance Setup", artifactId: "GOV-001", version: 1 },
+    ],
+    history: [],
+    data: {
+      businessStoryId: "BR-001",
+      inputOutput: "Text→Text",
+      inputOutputOther: "",
+      mlVariant: "Classical ML/RL",
+      learningType: "Supervised",
+      problemType: "Classification",
+      algorithms: ["Logistic Regression", "SVM", "KNN"],
+      carbonEstimate: {
+        computeTarget: "Cloud GPU",
+        hardware: "A100",
+        units: 2,
+        powerPerUnitKw: 0.4,
+        runtimeHrs: 4,
+        pue: 1.25,
+        gridIntensity: 0.35,
+      },
+    },
+  },
+};
+
+const SEED_DATA_STORIES: Record<string, DataStoryArtifact[]> = {
+  "PRJ-001": [
+    {
+      id: "DC1",
+      projectId: "PRJ-001",
+      version: 1,
+      status: "Approved",
+      createdBy: "Sara Qureshi (Data Scientist)",
+      createdAt: "2026-12-09T10:00:00.000Z",
+      editedBy: "Sara Qureshi (Data Scientist)",
+      editedAt: "2026-12-09T16:15:00.000Z",
+      approvedBy: "Bilal Mahmood (Project Manager)",
+      approvedAt: "2026-12-10T09:30:00.000Z",
+      upstreamLinks: [
+        { artifactType: "Problem Analysis", artifactId: "PA-001", version: 1 },
+        {
+          artifactType: "Business Story Case",
+          artifactId: "BR-001",
+          version: 1,
+        },
+      ],
+      history: [],
+      data: {
+        businessStoryIds: ["BR-001"],
+        datasetSourceMode: "url",
+        datasetUrl:
+          "https://warehouse.bank.internal/ml/credit-risk-2026-q4.parquet",
+        datasetFileName: "",
+        collectionSource: "Core Banking Loan Ledger & Credit Bureau Feed",
+        dataType: "Text",
+        corpus: "Monolingual",
+        instances: 64000,
+        features: 35,
+        splitTrain: 70,
+        splitTest: 20,
+        splitVal: 10,
+      },
+    },
+  ],
+};
+
+const SEED_MODEL_STORIES: Record<string, ModelStoryArtifact[]> = {
+  "PRJ-001": [
+    {
+      id: "MC1",
+      projectId: "PRJ-001",
+      version: 1,
+      status: "Approved",
+      createdBy: "Sara Qureshi (Data Scientist)",
+      createdAt: "2026-12-11T11:00:00.000Z",
+      editedBy: "Sara Qureshi (Data Scientist)",
+      editedAt: "2026-12-12T15:00:00.000Z",
+      approvedBy: "Amina Tariq (Admin)",
+      approvedAt: "2026-12-13T10:00:00.000Z",
+      upstreamLinks: [
+        {
+          artifactType: "Business Story Case",
+          artifactId: "BR-001",
+          version: 1,
+        },
+        { artifactType: "Data Story Case", artifactId: "DC1", version: 1 },
+        { artifactType: "Problem Analysis", artifactId: "PA-001", version: 1 },
+      ],
+      history: [],
+      data: {
+        businessStoryId: "BR-001",
+        dataStoryIds: ["DC1"],
+        experimentationMode: "Parallel",
+        algorithms: ["Logistic Regression", "SVM"],
+        hyperparameters: [
+          { key: "C", value: "1.0" },
+          { key: "penalty", value: "l2" },
+          { key: "class_weight", value: "balanced" },
+          { key: "max_iter", value: "500" },
+        ],
+        trainedModelMode: "reference",
+        trainedModelFileName: "",
+        trainedModelUrl: "",
+        trainedModelReference: "mlflow://models/credit-risk-default/1",
+        trainingStart: "2026-12-11T12:00",
+        trainingEnd: "2026-12-11T16:00",
+        sustainabilityMode: "manual",
+        codeCarbonFileName: "",
+        durationHrs: 4,
+        energyKwh: 4,
+        co2eKg: 1.4,
+      },
+    },
+  ],
+};
+
+const SEED_TEST_STORIES: Record<string, TestStoryArtifact> = {
+  "PRJ-001": {
+    id: "TS-001",
+    projectId: "PRJ-001",
+    version: 1,
+    status: "Approved",
+    createdBy: "Sara Qureshi (Data Scientist)",
+    createdAt: "2026-12-14T10:00:00.000Z",
+    editedBy: "Omar Farooq (Quality Compliance Officer)",
+    editedAt: "2026-12-14T16:30:00.000Z",
+    approvedBy: "Omar Farooq (Quality Compliance Officer)",
+    approvedAt: "2026-12-15T09:00:00.000Z",
+    upstreamLinks: [
+      { artifactType: "Model Story Case", artifactId: "MC1", version: 1 },
+      { artifactType: "Data Story Case", artifactId: "DC1", version: 1 },
+    ],
+    history: [],
+    data: {
+      modelStoryId: "MC1",
+      dataStoryIds: ["DC1"],
+      environment: "Beta",
+      deploymentContext: "Human reviews output",
+      problemType: "Classification",
+      classBalance: "Moderately imbalanced",
+      classificationCostlierError: "Missed positive",
+      classificationPrimaryMetric: "Recall",
+      classificationRobustnessTests: [
+        "Noise/input perturbation",
+        "Distribution shift",
+        "Edge case set",
+      ],
+      fairnessFactor: "Region, Income bracket",
+      regressionCostlierError: "Large errors",
+      targetOutliers: "Some",
+      regressionPrimaryMetric: "RMSE",
+      regressionRobustnessTests: [
+        "Noise/input perturbation",
+        "Distribution shift",
+      ],
+      explainabilityMethod: "SHAP",
+      criteria: [
+        {
+          id: "primary_metric",
+          label: "Primary Metric (Recall)",
+          required: true,
+          operator: ">=",
+          limit: 90,
+          measured: 92.4,
+          unit: "%",
+        },
+        {
+          id: "robustness_drop",
+          label: "Robustness (max drop)",
+          required: true,
+          operator: "<=",
+          limit: 5,
+          measured: 2.8,
+          unit: "% drop",
+        },
+        {
+          id: "fairness_ratio",
+          label: "Fairness (ratio per factor)",
+          required: true,
+          operator: ">=",
+          limit: 0.8,
+          measured: 0.88,
+          unit: "ratio",
+        },
+      ],
+      overallResult: "Pass",
+    },
+  },
+};
+
+const SEED_GOVERNANCE_REVIEWS: Record<string, GovernanceReviewArtifact> = {
+  "PRJ-001": {
+    id: "GR-001",
+    projectId: "PRJ-001",
+    version: 1,
+    status: "Approved",
+    createdBy: "Omar Farooq (Quality Compliance Officer)",
+    createdAt: "2026-12-15T10:00:00.000Z",
+    editedBy: "Omar Farooq (Quality Compliance Officer)",
+    editedAt: "2026-12-15T15:00:00.000Z",
+    approvedBy: "Omar Farooq (Quality Compliance Officer)",
+    approvedAt: "2026-12-15T15:00:00.000Z",
+    upstreamLinks: [
+      { artifactType: "Governance Setup", artifactId: "GOV-001", version: 1 },
+    ],
+    history: [],
+    data: {
+      reviewStatus: "Approved",
+      auditTrail: "Complete",
+      reviewedBy: "Omar Farooq",
+    },
+  },
+};
+
+const SEED_DEPLOYMENTS: Record<string, DeploymentArtifact[]> = {
+  "PRJ-001": [
+    {
+      id: "DEP-001",
+      projectId: "PRJ-001",
+      version: 1,
+      status: "Approved",
+      createdBy: "Amina Tariq (Admin)",
+      createdAt: "2026-12-16T09:00:00.000Z",
+      editedBy: "Amina Tariq (Admin)",
+      editedAt: "2026-12-16T11:00:00.000Z",
+      approvedBy: "Bilal Mahmood (Project Manager)",
+      approvedAt: "2026-12-16T14:00:00.000Z",
+      upstreamLinks: [
+        { artifactType: "Model Story Case", artifactId: "MC1", version: 1 },
+        { artifactType: "Test Story Case", artifactId: "TS-001", version: 1 },
+        {
+          artifactType: "Governance Review",
+          artifactId: "GR-001",
+          version: 1,
+        },
+      ],
+      history: [],
+      data: {
+        modelStoryId: "MC1",
+        businessStoryId: "BR-001",
+        dataVersion: "DC1 v1",
+        role: "Champion/Challenger",
+        environment: "Production",
+        method: "Real-time API",
+        deployedBy: "ML Engineer",
+        modelsDeployedAs: "Champion-Challenger",
+        integration: "Integrated",
+      },
+    },
+    {
+      id: "DEP-002",
+      projectId: "PRJ-001",
+      version: 1,
+      status: "Submitted",
+      createdBy: "Amina Tariq (Admin)",
+      createdAt: "2026-12-17T09:00:00.000Z",
+      editedBy: "Amina Tariq (Admin)",
+      editedAt: "2026-12-17T09:30:00.000Z",
+      upstreamLinks: [
+        { artifactType: "Model Story Case", artifactId: "MC1", version: 1 },
+        { artifactType: "Test Story Case", artifactId: "TS-001", version: 1 },
+        {
+          artifactType: "Governance Review",
+          artifactId: "GR-001",
+          version: 1,
+        },
+      ],
+      history: [],
+      data: {
+        modelStoryId: "MC1",
+        businessStoryId: "BR-001",
+        dataVersion: "DC1 v1",
+        role: "Canary/Shadow",
+        environment: "Staging",
+        method: "Batch job",
+        deployedBy: "ML Engineer",
+        modelsDeployedAs: "Single",
+        integration: "Standalone",
+      },
+    },
+  ],
+};
+
+const SEED_MONITORINGS: Record<string, MonitoringArtifact> = {
+  "PRJ-001": {
+    id: "MON-001",
+    projectId: "PRJ-001",
+    version: 1,
+    status: "Submitted",
+    createdBy: "Amina Tariq (Admin)",
+    createdAt: "2026-12-22T08:00:00.000Z",
+    editedBy: "Amina Tariq (Admin)",
+    editedAt: "2026-12-26T10:30:00.000Z",
+    upstreamLinks: [
+      { artifactType: "Deployment", artifactId: "DEP-001", version: 1 },
+    ],
+    history: [],
+    data: {
+      deploymentId: "DEP-001",
+      period: "7 days",
+      customPeriod: "",
+      metrics: [
+        {
+          id: "mon-1",
+          parameter: "Accuracy/Performance",
+          threshold: "≥ 90%",
+          current: "91.2%",
+          status: "Pass",
+        },
+        {
+          id: "mon-2",
+          parameter: "Latency",
+          threshold: "≤ 200 ms",
+          current: "240 ms",
+          status: "Fail",
+        },
+        {
+          id: "mon-3",
+          parameter: "Fairness",
+          threshold: "≥ 0.80 ratio",
+          current: "0.86 ratio",
+          status: "Pass",
+        },
+        {
+          id: "mon-4",
+          parameter: "Explainability",
+          threshold: "Available",
+          current: "Available",
+          status: "Pass",
+        },
+      ],
+      dataDrift: { status: "Not detected", severity: "None" },
+      conceptDrift: { status: "Detected", severity: "Medium" },
+      issuesFound: 2,
+    },
+  },
+};
+
+const SEED_RETRAININGS: Record<string, RetrainingArtifact> = {
+  "PRJ-001": {
+    id: "RET-001",
+    projectId: "PRJ-001",
+    version: 1,
+    status: "Approved",
+    createdBy: "Bilal Mahmood (Project Manager)",
+    createdAt: "2026-12-27T09:00:00.000Z",
+    editedBy: "Bilal Mahmood (Project Manager)",
+    editedAt: "2026-12-27T11:30:00.000Z",
+    approvedBy: "Bilal Mahmood (Project Manager)",
+    approvedAt: "2026-12-27T11:30:00.000Z",
+    upstreamLinks: [
+      { artifactType: "Monitoring", artifactId: "MON-001", version: 1 },
+      { artifactType: "Model Story Case", artifactId: "MC1", version: 1 },
+    ],
+    history: [],
+    data: {
+      modelStoryId: "MC1",
+      origin: "Post-deployment",
+      source: "Monitoring",
+      detectedIssue:
+        "Latency (240 ms) breached threshold ≤ 200 ms; Concept drift detected (Medium)",
+      triggerType: "Manual review",
+      reviewedBy: "ML Engineer",
+      cause: "Model issue",
+      returnsTo: "Model Story",
+      estimatedCost: 1850,
+      estimatedEnergyKwh: 14.5,
+      decision: "Approved",
+    },
   },
 };
 
 export interface GovernanceState {
   activeRole: SystemRole;
+  showReviewNotes: boolean;
   roleAccounts: RoleAccount[];
   accessRights: AccessRightsMatrix;
   projects: MLProject[];
@@ -669,6 +1226,7 @@ export interface GovernanceState {
 
   // Actions
   setActiveRole: (role: SystemRole) => void;
+  setShowReviewNotes: (show: boolean) => void;
   addRoleAccount: (input: Omit<RoleAccount, "id" | "createdAt">) => RoleAccount;
   toggleAccessRight: (
     role: SystemRole,
@@ -851,25 +1409,30 @@ export const useGovernanceStore = create<GovernanceState>()(
   persist(
     (set, get) => ({
       activeRole: "Admin",
+      showReviewNotes: true,
       roleAccounts: SEED_ROLE_ACCOUNTS,
       accessRights: createDefaultAccessRights(),
       projects: SEED_PROJECTS,
       feasibilities: SEED_FEASIBILITIES,
-      businessStories: {},
-      governanceSetups: {},
-      problemAnalyses: {},
-      dataStories: {},
-      modelStories: {},
-      testStories: {},
-      governanceReviews: {},
-      deployments: {},
-      monitorings: {},
-      retrainings: {},
+      businessStories: SEED_BUSINESS_STORIES,
+      governanceSetups: SEED_GOVERNANCE_SETUPS,
+      problemAnalyses: SEED_PROBLEM_ANALYSES,
+      dataStories: SEED_DATA_STORIES,
+      modelStories: SEED_MODEL_STORIES,
+      testStories: SEED_TEST_STORIES,
+      governanceReviews: SEED_GOVERNANCE_REVIEWS,
+      deployments: SEED_DEPLOYMENTS,
+      monitorings: SEED_MONITORINGS,
+      retrainings: SEED_RETRAININGS,
 
       setActiveRole: (role) => {
         if (SYSTEM_ROLES.includes(role)) {
           set({ activeRole: role });
         }
+      },
+
+      setShowReviewNotes: (show) => {
+        set({ showReviewNotes: show });
       },
 
       addRoleAccount: (input) => {
@@ -2748,25 +3311,26 @@ export const useGovernanceStore = create<GovernanceState>()(
       resetDemoData: () => {
         set({
           activeRole: "Admin",
+          showReviewNotes: true,
           roleAccounts: SEED_ROLE_ACCOUNTS,
           accessRights: createDefaultAccessRights(),
           projects: SEED_PROJECTS,
           feasibilities: SEED_FEASIBILITIES,
-          businessStories: {},
-          governanceSetups: {},
-          problemAnalyses: {},
-          dataStories: {},
-          modelStories: {},
-          testStories: {},
-          governanceReviews: {},
-          deployments: {},
-          monitorings: {},
-          retrainings: {},
+          businessStories: SEED_BUSINESS_STORIES,
+          governanceSetups: SEED_GOVERNANCE_SETUPS,
+          problemAnalyses: SEED_PROBLEM_ANALYSES,
+          dataStories: SEED_DATA_STORIES,
+          modelStories: SEED_MODEL_STORIES,
+          testStories: SEED_TEST_STORIES,
+          governanceReviews: SEED_GOVERNANCE_REVIEWS,
+          deployments: SEED_DEPLOYMENTS,
+          monitorings: SEED_MONITORINGS,
+          retrainings: SEED_RETRAININGS,
         });
       },
     }),
     {
-      name: "ml-governance-platform-v1",
+      name: "modelgate-store-v2",
     }
   )
 );

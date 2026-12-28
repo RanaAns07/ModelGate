@@ -335,13 +335,13 @@ export const PROBLEM_TYPES_BY_LEARNING_TYPE: Record<string, readonly string[]> =
   };
 
 export const ALGORITHMS_BY_PROBLEM_TYPE: Record<string, readonly string[]> = {
-  Classification: [
-    "Logistic Regression",
-    "Naive Bayes",
-    "SVM",
-    "K-Nearest Neighbors",
+  Classification: ["Logistic Regression", "SVM", "Naive Bayes", "KNN"],
+  Regression: [
+    "Linear Regression",
+    "Ridge",
+    "Random Forest Regressor",
+    "SVR",
   ],
-  Regression: [], // [ASK]
   Clustering: [], // [ASK]
   "Dimensionality reduction": ["PCA", "Wrapper"],
   "Model-free": [], // [ASK]

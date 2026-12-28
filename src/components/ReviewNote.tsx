@@ -1,6 +1,7 @@
 "use client";
 
 import { HelpCircle, Info } from "lucide-react";
+import { useGovernanceStore } from "@/store/useGovernanceStore";
 import { cn } from "@/lib/utils";
 
 interface ReviewNoteProps {
@@ -14,6 +15,9 @@ export function ReviewNote({
   kind = "question",
   className,
 }: ReviewNoteProps) {
+  const showReviewNotes = useGovernanceStore((s) => s.showReviewNotes);
+  if (!showReviewNotes) return null;
+
   const isNote = kind === "note";
   return (
     <span
